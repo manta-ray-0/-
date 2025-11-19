@@ -9,13 +9,37 @@ This document provides comprehensive guidance for AI assistants (like Claude) wo
 ## Repository Overview
 
 ### Project Status
-- **Current State**: New/Empty Repository
-- **Primary Language**: TBD
-- **Framework/Stack**: TBD
-- **Last Updated**: 2025-11-17
+- **Current State**: Minimal Repository (CLAUDE.md Template/Guide Only)
+- **Primary Language**: Markdown/Documentation
+- **Framework/Stack**: N/A (Documentation Repository)
+- **Last Updated**: 2025-11-19
 
 ### Purpose
-[To be filled: Brief description of what this project does]
+This is a minimal repository designed to maintain and version control a comprehensive CLAUDE.md guide. The CLAUDE.md file serves as a template and reference for AI assistants (like Claude) working with codebases, providing best practices, workflows, and conventions to follow during development tasks.
+
+---
+
+## How to Use This Template
+
+### For New Projects
+1. Copy this CLAUDE.md file to the root of your project repository
+2. Update the "Repository Overview" section with your project details
+3. Replace "TBD" and "[To be filled]" sections with actual information
+4. Customize conventions, workflows, and guidelines to match your project
+5. Keep the AI Assistant Guidelines section largely intact (these are universal best practices)
+6. Commit the customized CLAUDE.md to your repository
+
+### For AI Assistants
+When you encounter a CLAUDE.md file in a repository:
+1. **Always read it first** before starting any development work
+2. Follow the specific conventions and guidelines outlined
+3. Update the CLAUDE.md if you discover new patterns or conventions
+4. Use it as your primary reference for project-specific requirements
+
+### Maintenance
+- Keep this document updated as the project evolves
+- Review and update quarterly or when major changes occur
+- Ensure all team members (human and AI) follow the documented conventions
 
 ---
 
@@ -24,20 +48,14 @@ This document provides comprehensive guidance for AI assistants (like Claude) wo
 ```
 .
 ├── .git/                 # Git version control
-└── CLAUDE.md            # This file - AI assistant guide
+└── CLAUDE.md            # This file - AI assistant guide and template
 ```
 
-**Note**: This repository is currently empty. Update this section as the project structure evolves.
+**Current State**: This is a minimal documentation repository. The primary (and currently only) file is CLAUDE.md, which serves as both:
+1. A comprehensive guide for AI assistants working with code repositories
+2. A template that can be copied and customized for other projects
 
-### Expected Structure (To be implemented)
-```
-├── src/                 # Source code
-├── tests/               # Test files
-├── docs/                # Documentation
-├── config/              # Configuration files
-├── scripts/             # Build/deployment scripts
-└── README.md            # Project README
-```
+**Note**: If you're using this CLAUDE.md in an actual development project, update the sections below to reflect your project's actual structure, technologies, and conventions. The template includes placeholder sections for common project needs.
 
 ---
 
@@ -45,7 +63,7 @@ This document provides comprehensive guidance for AI assistants (like Claude) wo
 
 ### Branch Strategy
 
-**Current Branch**: `claude/claude-md-mi2ihb8x75a8vy4n-01JVyaESnMahdu8hZ1DHgaWr`
+**Current Branch**: `claude/claude-md-mi5evtt0c1j3ofke-01JnnS7ZZFBxRv2JMh8kuwCM`
 
 #### Branch Naming Conventions
 - Feature branches: `feature/<feature-name>`
@@ -367,7 +385,8 @@ Use this checklist for every task:
 - Common issues are discovered
 
 ### Document History
-- **2025-11-17**: Initial creation (Empty repository)
+- **2025-11-19**: Updated with current repository state and analysis
+- **2025-11-17**: Initial creation (Empty repository template)
 
 ---
 
@@ -381,6 +400,6 @@ Use this checklist for every task:
 
 ---
 
-**Last Updated**: 2025-11-17
+**Last Updated**: 2025-11-19
 **Maintained By**: AI Assistants and Development Team
-**Version**: 1.0.0 (Initial Template)
+**Version**: 1.1.0 (Updated with Repository Analysis)
