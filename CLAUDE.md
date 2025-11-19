@@ -9,13 +9,15 @@ This document provides comprehensive guidance for AI assistants (like Claude) wo
 ## Repository Overview
 
 ### Project Status
-- **Current State**: New/Empty Repository
-- **Primary Language**: TBD
-- **Framework/Stack**: TBD
-- **Last Updated**: 2025-11-17
+- **Current State**: Active Development
+- **Primary Languages**: MAXScript, Python
+- **Framework/Stack**: 3ds Max, ComfyUI, HunyuanGD-2 API
+- **Last Updated**: 2025-11-19
 
 ### Purpose
-[To be filled: Brief description of what this project does]
+Automated furniture image to 3D model pipeline with 3ds Max grid-based placement system.
+This project converts 2D furniture images into 3D GLB models and automatically places them
+on a grid floor in 3ds Max with collision detection and smart placement.
 
 ---
 
@@ -23,20 +25,28 @@ This document provides comprehensive guidance for AI assistants (like Claude) wo
 
 ```
 .
-├── .git/                 # Git version control
-└── CLAUDE.md            # This file - AI assistant guide
-```
-
-**Note**: This repository is currently empty. Update this section as the project structure evolves.
-
-### Expected Structure (To be implemented)
-```
-├── src/                 # Source code
-├── tests/               # Test files
-├── docs/                # Documentation
-├── config/              # Configuration files
-├── scripts/             # Build/deployment scripts
-└── README.md            # Project README
+├── maxscripts/                          # 3ds Max MAXScript files
+│   ├── 00_MasterSetup.ms               # One-click setup script
+│   ├── 01_CreateGridFloor.ms           # Grid floor generation
+│   ├── 02_ImportGLBWithBoundingBox.ms  # GLB import with bounding boxes
+│   └── 03_GridPlacementSystem.ms       # Grid-based placement system
+│
+├── python/                              # Python pipeline scripts
+│   ├── furniture_pipeline.py           # Main pipeline orchestrator
+│   └── example_usage.py                # Usage examples
+│
+├── output/                              # Generated files (gitignored)
+│   ├── processed_images/               # Pre-processed images
+│   ├── glb_models/                     # Generated 3D models
+│   ├── processing_manifest.json        # Processing metadata
+│   └── auto_import.ms                  # Auto-generated import script
+│
+├── .env.example                         # Environment variables template
+├── .gitignore                           # Git ignore patterns
+├── requirements.txt                     # Python dependencies
+├── README.md                            # Main documentation
+├── QUICKSTART.md                        # Quick start guide
+└── CLAUDE.md                            # This file - AI assistant guide
 ```
 
 ---
@@ -236,7 +246,25 @@ Closes #123
 - Production: Live environment
 
 ### Environment Variables
-[To be filled: Document required environment variables]
+
+Required environment variables (see `.env.example`):
+
+```bash
+# API Keys
+REPLICATE_API_TOKEN=xxx        # Replicate API for HunyuanGD-2
+HUGGINGFACE_TOKEN=xxx          # Alternative: Hugging Face API
+
+# ComfyUI
+COMFYUI_URL=http://127.0.0.1:8188
+
+# 3ds Max
+MAX_EXECUTABLE_PATH=C:\Program Files\Autodesk\3ds Max 2024\3dsmax.exe
+
+# Grid Settings
+GRID_SIZE=100
+GRID_ROWS=20
+GRID_COLS=20
+```
 
 ---
 
@@ -278,7 +306,49 @@ git status
 ```
 
 ### Development Commands
-[To be filled as project develops]
+
+#### Python Setup
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Set up environment
+cp .env.example .env
+# Edit .env with your API keys
+
+# Run example
+cd python
+python example_usage.py
+```
+
+#### 3ds Max Setup
+```maxscript
+-- Load entire system
+filein "maxscripts/00_MasterSetup.ms"
+
+-- Or load individual modules
+filein "maxscripts/01_CreateGridFloor.ms"
+filein "maxscripts/02_ImportGLBWithBoundingBox.ms"
+filein "maxscripts/03_GridPlacementSystem.ms"
+
+-- Quick setup
+setupGridSystem gridSize:100 rows:20 cols:20
+```
+
+#### Complete Workflow
+```bash
+# 1. Process images → 3D models (Python)
+cd python
+python -c "
+from furniture_pipeline import FurniturePipeline
+p = FurniturePipeline()
+results = p.process_furniture_batch(['chair.png'])
+p.generate_maxscript_import(results)
+"
+
+# 2. Import in 3ds Max (MAXScript)
+# filein "output/auto_import.ms"
+```
 
 ---
 
@@ -368,6 +438,7 @@ Use this checklist for every task:
 
 ### Document History
 - **2025-11-17**: Initial creation (Empty repository)
+- **2025-11-19**: Updated with furniture placement pipeline project structure
 
 ---
 
@@ -381,6 +452,6 @@ Use this checklist for every task:
 
 ---
 
-**Last Updated**: 2025-11-17
+**Last Updated**: 2025-11-19
 **Maintained By**: AI Assistants and Development Team
-**Version**: 1.0.0 (Initial Template)
+**Version**: 1.1.0 (Furniture Placement Pipeline)
